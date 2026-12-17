@@ -33,3 +33,26 @@ test('seven actions on the login page', async ({ page }) => {
 
   // 7. WAIT: nothing to write! Playwright waited for every step by itself.
 });
+
+test('new user can start sign up', async ({ page }) => {
+  // 1. NAVIGATE
+  await page.goto('https://automationexercise.com');
+
+  // 2. FIND + 3. CLICK
+  const loginLink = page.getByText('Signup / Login');
+  await loginLink.click();
+
+  // 6. VERIFY we are on the right page
+  await expect(page.getByText('New User Signup!')).toBeVisible();
+
+  // 4. TYPE a name and a unique email
+  const email = `ankit.test${Date.now()}@example.com`;
+  await page.locator('[data-qa="signup-name"]').fill('Ankit Test');
+  await page.locator('[data-qa="signup-email"]').fill(email);
+
+  // CLICK Signup
+  await page.locator('[data-qa="signup-button"]').click();
+
+  // VERIFY the next page opened
+  await expect(page.getByText('Enter Account Information')).toBeVisible();
+});

@@ -55,4 +55,28 @@ test('new user can start sign up', async ({ page }) => {
 
   // VERIFY the next page opened
   await expect(page.getByText('Enter Account Information')).toBeVisible();
+  
+});
+
+
+  //verify product and click
+test('user can search for a product', async ({ page }) => {
+  // 1. NAVIGATE: open the home page
+  await page.goto('https://automationexercise.com');
+
+  // 2. FIND + CLICK: the Products link (found by its href)
+  await page.locator('a[href="/products"]').click();
+
+  // 3. VERIFY: we are on the products page
+  await expect(page.getByRole('heading', { name: 'All Products' })).toBeVisible();
+
+  // 4. TYPE: search for Blue Top (search box found by its id)
+  await page.locator('#search_product').fill('Blue Top');
+
+  // 5. CLICK: the search button (also found by its id)
+  await page.locator('#submit_search').click();
+
+  // 6. VERIFY: the results heading and the product appear
+  await expect(page.getByRole('heading', { name: 'Searched Products' })).toBeVisible();
+  await expect(page.getByText('Blue Top').first()).toBeVisible();
 });
